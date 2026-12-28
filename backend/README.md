@@ -14,22 +14,22 @@ npm start
 
 You can also use `npm install` and run `npm run dev` for watch mode. Edit `SCENARIO` in `.env` or set it in your shell before starting. Shell variables take precedence over the file.
 
-| Scenario | SCENARIO |
-|---|---|
-| CampusShare | campus-share |
-| SkillSwap | skill-swap |
-| FoodRescue | food-rescue |
+| Scenario    | SCENARIO    |
+| ----------- | ----------- |
+| CampusShare | skill-swap  |
+| SkillSwap   | skill-swap  |
+| FoodRescue  | food-rescue |
 
 For example, stop the current server, set `$env:SCENARIO = 'skill-swap'`, and run `npm start` again. Remove the shell override with `Remove-Item Env:SCENARIO` to use the file again.
 
 Stop the server before running `npm run reset`. Reset replaces only the selected scenario's runtime file under `data/` and regenerates its demo dates relative to today.
 
-| Local URL | Purpose |
-|---|---|
-| http://127.0.0.1:3001/api/health | Health |
-| http://127.0.0.1:3001/api/meta | Scenario and currency metadata |
-| http://127.0.0.1:3001/api-docs/ | Interactive Swagger UI |
-| http://127.0.0.1:3001/openapi.json | OpenAPI specification |
+| Local URL                          | Purpose                        |
+| ---------------------------------- | ------------------------------ |
+| http://127.0.0.1:3001/api/health   | Health                         |
+| http://127.0.0.1:3001/api/meta     | Scenario and currency metadata |
+| http://127.0.0.1:3001/api-docs/    | Interactive Swagger UI         |
+| http://127.0.0.1:3001/openapi.json | OpenAPI specification          |
 
 The server binds to `127.0.0.1` by default. `PORT` and `HOST` configure listening. `CORS_ORIGINS` is a comma-separated list and defaults to localhost and 127.0.0.1 on ports 3000 and 5173. `DATA_DIR` defaults to `data`. Business dates use `TIMEZONE`, which defaults to `Asia/Baku`.
 
@@ -38,10 +38,13 @@ The server binds to `127.0.0.1` by default. `PORT` and `HOST` configure listenin
 Browse users with `GET /api/users`. Let students select a user and send that ID in `X-User-Id` on protected requests. Read `/api/users/me` for the selected user's roles. Anyone who can reach the server can impersonate a seeded user by changing the header. Use the API for local coursework.
 
 ```js
-const api = 'http://127.0.0.1:3001/api';
-const response = await fetch(api + '/transactions?role=consumer&status=confirmed', {
-  headers: { 'X-User-Id': 'usr-021' },
-});
+const api = "http://127.0.0.1:3001/api";
+const response = await fetch(
+  api + "/transactions?role=consumer&status=confirmed",
+  {
+    headers: { "X-User-Id": "usr-021" },
+  },
+);
 const result = await response.json();
 if (!response.ok) throw new Error(result.error.message);
 console.log(result.data, result.pagination);
