@@ -1,9 +1,6 @@
 # AI Usage
 
-Add one entry for each significant AI contribution, on the day it happens.
-
-- **Log:** significant help with brainstorming, code, debugging, testing or documentation.
-- **Skip:** minor autocomplete suggestions.
-
-| Date / member | Tool / task | AI contribution | Verification |
-| ------------- | ----------- | --------------- | ------------ |
+| Date / member              | Tool / task              | AI contribution                                                         | Verification                                                                                  |
+| -------------------------- | ------------------------ | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| 2026-12-24 / Emin Dabakhov | Claude / planning        | Helped split the project into tasks and distribute them across the team | Checked task sizes, dates and requirement coverage against the project instructions           |
+| 2026-12-28 / Emin Dabakhov | Claude Code / EM-1, EM-2 | Helped write the request module, useApi Hook and fetchAllPages helper   | Reviewed and simplified the code; tested errors, pagination and user switching on the backend |
