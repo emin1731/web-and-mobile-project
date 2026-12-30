@@ -1,18 +1,31 @@
+import { AccountSwitcher } from "./components/AccountSwitcher";
+import { useActiveUser } from "./hooks/useActiveUser";
 import { useApi } from "./hooks/useApi";
 
-// Temporary page that checks the API client (EM-2). MU-1 replaces it with routing.
+// Temporary page that checks the active user (EM-3). MU-1 replaces it with routing.
 function App() {
-  const { data, loading, error } = useApi("/listings");
-
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p role="alert">Error: {error.message}</p>;
+  const { activeUserId } = useActiveUser();
+  // Reloads on every account switch, because activeUserId is passed as userId.
+  const { data: me, loading, error } = useApi("/users/me", {
+    userId: activeUserId,
+  });
 
   return (
-    <ul>
-      {data.map((listing) => (
-        <li key={listing.id}>{listing.title}</li>
-      ))}
-    </ul>
+    <>
+      <AccountSwitcher />
+      {/* The key remounts the page on every account switch, so half-filled
+          forms from the previous account are cleared. MU-1: keep this key
+          on the element around the router outlet. */}
+      <main key={activeUserId}>
+        {loading && <p>Loading...</p>}
+        {error && <p role="alert">Error: {error.message}</p>}
+        {!loading && me && (
+          <p>
+            The backend sees you as {me.name} ({me.id}).
+          </p>
+        )}
+      </main>
+    </>
   );
 }
 
